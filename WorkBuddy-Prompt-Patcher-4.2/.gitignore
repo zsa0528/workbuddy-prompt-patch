@@ -27,5 +27,4 @@ workbuddy_diagnose_report.txt
 # Release distributions
 dist/
 *.zip
-python_embed/
 

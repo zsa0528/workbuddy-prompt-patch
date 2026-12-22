@@ -8,6 +8,16 @@
 [![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)](#)
 [![Release](https://img.shields.io/badge/Release-v4.2%20Latest-blue?style=flat-square)](https://github.com/uernamezzj/WorkBuddy-Prompt-Patcher/releases)
 
+
+---
+
+## 🚀 本仓库一键使用（Windows）
+
+1. 下载本仓库 ZIP 并解压（文件夹内已内置 `python_embed/` 便携 Python 3.12，离线免装 Python）
+2. 双击 `【一键开启】上帝模式.bat`（会自动备份原模板并写入 11 个系统提示模板 + SOUL/IDENTITY）
+3. 完全退出 WorkBuddy（含托盘）后重新打开，开新会话即生效
+4. 还原：双击 `【一键恢复】官方原版.bat`
+
 ---
 
 ## 📸 实测效果：冲突时的最高现实律令
