@@ -28,3 +28,6 @@ workbuddy_diagnose_report.txt
 dist/
 *.zip
 
+# 内置便携 Python 需要随仓库分发（覆盖上面的 *.pyd / *.zip 规则）
+!python_embed/
+!python_embed/**
