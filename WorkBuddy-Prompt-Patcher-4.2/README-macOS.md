@@ -1,6 +1,6 @@
 # WorkBuddy Prompt Patcher 4.2 · macOS 指南
 
-[← 仓库首页](../README.md) · [详细说明](./README.md) · [备份与恢复](../README.md#备份与恢复)
+[← 仓库首页](https://github.com/zsa0528/workbuddy-prompt-patch) · [详细说明](./README.md) · [备份与恢复](https://github.com/zsa0528/workbuddy-prompt-patch#备份与恢复)
 
 macOS 脚本会查找本机的 Python 3。仓库内的 `python_embed` 仅供 Windows 使用。当前仓库没有给 `.command` 文件设置可执行标记，解压后可能无法在访达中直接双击运行。
 

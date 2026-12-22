@@ -1,11 +1,11 @@
 # WorkBuddy Prompt Patcher 4.2
 
-[← 仓库首页](../README.md) · [下载本仓库 ZIP](https://github.com/zsa0528/workbuddy-prompt-patch/archive/refs/heads/main.zip) · [macOS 指南](./README-macOS.md) · [反馈问题](https://github.com/zsa0528/workbuddy-prompt-patch/issues/new?template=bug_report.md)
+[← 仓库首页](https://github.com/zsa0528/workbuddy-prompt-patch) · [下载本仓库 ZIP](https://github.com/zsa0528/workbuddy-prompt-patch/archive/refs/heads/main.zip) · [macOS 指南](./README-macOS.md) · [反馈问题](https://github.com/zsa0528/workbuddy-prompt-patch/issues/new?template=bug_report.md)
 
 这里是工具目录。Windows 和 macOS 共用一份代码，下载后请完整解压并保留目录结构。
 
 > [!IMPORTANT]
-> 开启和恢复脚本可能强制关闭客户端，并修改多个安装目录和账号的配置。请先保存工作，备份个人文件，阅读[预设内容](./custom_input.txt)和[恢复说明](../README.md#备份与恢复)。
+> 开启和恢复脚本可能强制关闭客户端，并修改多个安装目录和账号的配置。请先保存工作，备份个人文件，阅读[预设内容](./custom_input.txt)和[恢复说明](https://github.com/zsa0528/workbuddy-prompt-patch#备份与恢复)。
 
 ## 按系统查找文件
 
