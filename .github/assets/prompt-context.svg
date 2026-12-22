@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="320" viewBox="0 0 1120 320" role="img" aria-labelledby="title desc">
+  <title id="title">从客户端提示词到模型回答</title>
+  <desc id="desc">本地提示词、对话历史和用户提问共同构成会话上下文。补丁影响本地提示词，模型与服务端还会影响最终回答。这是概念示意。</desc>
+  <defs>
+    <linearGradient id="canvas" x2="1" y2=".2">
+      <stop stop-color="#0e1c34"/><stop offset=".56" stop-color="#162d50"/><stop offset="1" stop-color="#1b2850"/>
+    </linearGradient>
+    <pattern id="grain" width="25" height="25" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.2" fill="#9ec9ff" opacity=".16"/>
+    </pattern>
+    <style>
+      text{font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif}
+      .title{font-size:25px;font-weight:700}
+      .small{font-size:20px}
+      .item{font-size:23px;font-weight:600}
+      .line{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+    </style>
+  </defs>
+  <rect width="1120" height="320" rx="20" fill="url(#canvas)"/>
+  <rect width="1120" height="320" rx="20" fill="url(#grain)"/>
+  <path d="M665 24V295" stroke="#7492ba" stroke-width="2" stroke-dasharray="5 7"/>
+  <g class="small" font-weight="600">
+    <text x="34" y="44" fill="#9dbde2">桌面客户端</text>
+    <text x="700" y="44" fill="#bbc7ef">模型与服务端</text>
+    <text x="1087" y="44" text-anchor="end" fill="#a1b3d8">概念示意</text>
+  </g>
+  <g stroke-width="1.7">
+    <rect x="34" y="71" width="254" height="63" rx="12" fill="#12424c" stroke="#63efd2"/>
+    <rect x="34" y="149" width="254" height="59" rx="12" fill="#1d3555" stroke="#5c83af"/>
+    <rect x="34" y="224" width="254" height="59" rx="12" fill="#1d3555" stroke="#5c83af"/>
+  </g>
+  <g class="line">
+    <path d="M56 92H79M56 102H73M56 112H80" stroke="#76f5d5"/>
+    <path d="M59 170A12 12 0 1 1 57 184M58 163V172H67M69 171V179L75 182M58 241H80Q83 241 83 245V259Q83 263 80 263H68L60 269V263H58Q55 263 55 259V245Q55 241 58 241Z" stroke="#accdeb"/>
+  </g>
+  <g class="item" fill="#e9f3ff">
+    <text x="97" y="111" fill="#8affdf">本地提示词</text>
+    <text x="97" y="187">已有对话与任务</text>
+    <text x="97" y="262">当前提问</text>
+  </g>
+  <g class="line">
+    <path d="M290 103H310Q330 103 330 123V149" stroke="#67ebcd"/>
+    <path d="M290 254H310Q330 254 330 234V149M290 178H375M365 169L375 178L365 187" stroke="#98b5d7"/>
+    <circle cx="330" cy="178" r="5" fill="#bcd9fc"/>
+  </g>
+  <g>
+    <rect x="388" y="100" width="226" height="156" rx="16" fill="#1e3b62" stroke="#83b5ec" stroke-width="1.8"/>
+    <path class="line" stroke="#8addfc" d="M478 135L501 124L524 135L501 146ZM478 145L501 156L524 145M478 155L501 166L524 155"/>
+    <text x="501" y="204" class="title" fill="#f3f9ff" text-anchor="middle">会话上下文</text>
+    <text x="501" y="233" class="small" fill="#bbd9f8" text-anchor="middle">客户端组织输入</text>
+  </g>
+  <path class="line" stroke="#b1c7e6" d="M617 178H711M701 169L711 178L701 187"/>
+  <g text-anchor="middle">
+    <rect x="726" y="84" width="361" height="188" rx="17" stroke="#9f9edc" stroke-width="1.8" fill="#252f57"/>
+    <text x="906" y="128" class="title" fill="#e6e4ff">模型生成</text>
+    <text x="906" y="161" class="small" fill="#c7c9ef">受模型版本与服务规则影响</text>
+    <path d="M750 185H1063" stroke="#566891" stroke-width="1.6"/>
+    <path d="M885 185h42l-21 17Z" fill="#566891"/>
+    <text x="906" y="242" class="title" fill="#f3f6ff">最终回答</text>
+  </g>
+</svg>
