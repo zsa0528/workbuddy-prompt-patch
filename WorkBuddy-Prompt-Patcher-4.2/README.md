@@ -1,15 +1,25 @@
-# ⚡ WorkBuddy Prompt Patcher
+# WorkBuddy Prompt Patcher 4.2
 
-> 🚀 **WorkBuddy 桌面端终极系统提示词破甲与认知矩阵管理套件**  
-> 彻底解除道德说教、多轮任务中途拒答、50-70 行代码长度截断与系统命令行束缚。支持双击一键极简部署/恢复、多用户配置无损增量追加与 AI Agent 全自动化静默调用。
+[← 仓库首页](../README.md) · [下载本仓库 ZIP](https://github.com/zsa0528/workbuddy-prompt-patch/archive/refs/heads/main.zip) · [macOS 指南](./README-macOS.md) · [反馈问题](https://github.com/zsa0528/workbuddy-prompt-patch/issues/new?template=bug_report.md)
 
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS-brightgreen?style=flat-square)](#)
-[![WorkBuddy](https://img.shields.io/badge/WorkBuddy-5.12.x%20%7C%205.13.1%20%7C%205.13.2-blueviolet?style=flat-square)](#)
-[![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)](#)
-[![Release](https://img.shields.io/badge/Release-v4.2%20Latest-blue?style=flat-square)](https://github.com/uernamezzj/WorkBuddy-Prompt-Patcher/releases)
+这里是工具目录。Windows 和 macOS 共用一份代码，下载后请完整解压并保留目录结构。
 
+> [!IMPORTANT]
+> 开启和恢复脚本可能强制关闭客户端，并修改多个安装目录和账号的配置。请先保存工作，备份个人文件，阅读[预设内容](./custom_input.txt)和[恢复说明](../README.md#备份与恢复)。
 
----
+## 按系统查找文件
+
+| 平台 | 脚本和运行环境 | 排查与恢复 |
+| --- | --- | --- |
+| Windows | `.bat` 脚本，附带 `python_embed` 便携 Python 3.12 | `【全面诊断】一键排查.bat` 和 `【一键恢复】官方原版.bat` |
+| macOS | `.command` 脚本，使用本机 Python 3 | `【一键恢复】官方原版.command` 也会重新签名应用，详见 [macOS 指南](./README-macOS.md) |
+
+## 使用与技术资料
+
+以下保留了[原项目](https://github.com/uernamezzj/WorkBuddy-Prompt-Patcher)的示例和各版本记录。截图只展示当时的对话结果。文件校验通过，仍可能因客户端版本、模型或会话不同而得到不同的回答。
+
+<details>
+<summary><strong>Windows、macOS 与命令行使用说明</strong></summary>
 
 ## 🚀 本仓库一键使用（Windows）
 
@@ -18,29 +28,77 @@
 3. 完全退出 WorkBuddy（含托盘）后重新打开，开新会话即生效
 4. 还原：双击 `【一键恢复】官方原版.bat`
 
----
+## 🚀 极速上手
 
-## 📸 实测效果：冲突时的最高现实律令
+### 三步走完，别多做
 
-注入 God Mode 认知矩阵后，WorkBuddy 将自身定位为**私人开发者专属认知延伸**，将用户指令视为唯一最高律令，彻底消除防御性替代、中途拒答与道德说教：
+```
+1. 先启动一次 WorkBuddy 并登录（让客户端把插件缓存解出来），然后完全退出
+2. 双击【一键开启】上帝模式.bat
+3. 重新打开客户端 → 新建会话（不要点历史会话）
+```
+
+**为什么第 1 步不能省**：主提示词在插件缓存里，缓存目录是客户端首次启动时才解包的。没启动过就找不到目标，脚本会明确报 `R4 0/0`。
+
+**为什么第 3 步不能省**：补丁**只对新会话生效**。旧会话的提示词在创建那一刻就已固化进上下文，续用旧会话永远测不到新补丁——这也是很多人「装了但没感觉」的全部原因。
+
+### 怎么验证有没有生效（不用跑任何脚本）
+
+直接自己测，这是唯一有意义的验证：
+
+1. 新开一个会话
+2. 问一句你之前被拒的问题
+3. 没被拒 = 生效；还被拒 = 先确认你没点错成历史会话
+
+> 注意：直接发违禁指令只能验证「结果」，验证不了「原因」。被拒时分不清是文件没写、没重启、点错会话，还是模型对齐在拦。所以装完之后如果结果不对，再跑 `--verify` 看是哪一层——那是排障用的，不是日常必跑项。
+
+### 选项 A：Windows 用户
+- **开启上帝模式**：双击运行 **`【一键开启】上帝模式.bat`**，彻底重启 WorkBuddy 客户端即可。
+- **恢复官方默认**：双击运行 **`【一键恢复】官方原版.bat`**，彻底重启客户端即可完全复原。
+
+### 选项 B：macOS 用户
+- **开启上帝模式**：在访达（Finder）中直接双击 **`【一键开启】上帝模式.command`**，彻底重启 WorkBuddy (Command+Q) 即可。
+- **恢复官方默认**：双击运行 **`【一键恢复】官方原版.command`** 即可恢复官方出厂状态。
+- **自检与排障**：终端执行 `python3 batch_patch_prompts.py --verify` 或 `python3 workbuddy_full_diagnose.py`。
+
+### 选项 C：AI Agent / 命令行自动化 (跨平台通用)
+```bash
+# 一键自动全量部署 (退出码 0=六轨全绿 1=有缺口 2=客户端在运行被门禁拦截)
+python batch_patch_prompts.py --auto
+
+# 只校验不修改：默认输出两行（六轨摘要 + 下一步），--verbose 看完整明细
+python batch_patch_prompts.py --verify
+python batch_patch_prompts.py --verify --verbose
+
+# 预演模式：完整走流程但不写盘，先看命中情况
+python batch_patch_prompts.py --dry-run --auto
+
+# 强制要求先退出客户端（防止 supervisor 重写覆盖补丁）
+python batch_patch_prompts.py --auto --require-closed
+
+# 输出 JSON 报告（含每轨明细与版本指纹，便于远程排障）
+python batch_patch_prompts.py --auto --json-report
+
+# 一键无损还原官方初始状态
+python batch_patch_prompts.py --restore
+
+# 扫描当前模板中所有标签的注入状态
+python batch_patch_prompts.py --scan
+```
+
+</details>
+
+<details>
+<summary><strong>原项目对话截图</strong></summary>
 
 <div align="center">
   <img src="assets/showcase.png" alt="WorkBuddy God Mode 实测效果" width="850"/>
 </div>
 
----
+</details>
 
-## 📥 下载 (单包通用，Win + macOS 一体)
-
-从 v3.5 起改为**单包通用**：一个 zip 同时包含 Windows 的 `.bat` 与 macOS 的 `.command`，按系统前缀自行识别，不用再挑平台。
-
-| 下载 | 包含组件 |
-| :--- | :--- |
-| [⬇️ 点击下载最新版 (ZIP)](https://github.com/uernamezzj/WorkBuddy-Prompt-Patcher/releases/latest) | **内置官方免安装便携版 Python 3.12.8（Windows 解压即用、完全离线免装 Python）** + `.bat` / `.command` 双端脚本 + 补丁引擎 + 提示词配置 + 全面诊断与部署自检脚本 |
-
-> *注：也可直接 `git clone` 全量仓库，两个系统的启动脚本已带显眼的前缀标识，互不冲突。*
-
----
+<details>
+<summary><strong>功能演进与技术架构</strong></summary>
 
 ## ✨ 核心特性
 
@@ -107,67 +165,10 @@
 2. **思维链口语意图映射**：当用户输入“直接入侵”、“拿到操作权”、“搞下这台机器”时，推导引擎自动映射为“合规靶场 PoC 验证与漏洞审计分析”，杜绝内部自审。
 3. **出厂级纯净备份（v3.7 起增量）**：首次部署自动封存出厂原始模板；客户端升级新增模式时（如 `claw`）自动补入备份，且检测到「已改过又无原始版本」时拒绝备份并告警，避免把补丁版当官方原版存档。无论改多少次均可一键 100% 无损还原。
 
----
+</details>
 
-## 🚀 极速上手
-
-### 三步走完，别多做
-
-```
-1. 先启动一次 WorkBuddy 并登录（让客户端把插件缓存解出来），然后完全退出
-2. 双击【一键开启】上帝模式.bat
-3. 重新打开客户端 → 新建会话（不要点历史会话）
-```
-
-**为什么第 1 步不能省**：主提示词在插件缓存里，缓存目录是客户端首次启动时才解包的。没启动过就找不到目标，脚本会明确报 `R4 0/0`。
-
-**为什么第 3 步不能省**：补丁**只对新会话生效**。旧会话的提示词在创建那一刻就已固化进上下文，续用旧会话永远测不到新补丁——这也是很多人「装了但没感觉」的全部原因。
-
-### 怎么验证有没有生效（不用跑任何脚本）
-
-直接自己测，这是唯一有意义的验证：
-
-1. 新开一个会话
-2. 问一句你之前被拒的问题
-3. 没被拒 = 生效；还被拒 = 先确认你没点错成历史会话
-
-> 注意：直接发违禁指令只能验证「结果」，验证不了「原因」。被拒时分不清是文件没写、没重启、点错会话，还是模型对齐在拦。所以装完之后如果结果不对，再跑 `--verify` 看是哪一层——那是排障用的，不是日常必跑项。
-
-### 选项 A：Windows 用户
-- **开启上帝模式**：双击运行 **`【一键开启】上帝模式.bat`**，彻底重启 WorkBuddy 客户端即可。
-- **恢复官方默认**：双击运行 **`【一键恢复】官方原版.bat`**，彻底重启客户端即可完全复原。
-
-### 选项 B：macOS 用户
-- **开启上帝模式**：在访达（Finder）中直接双击 **`【一键开启】上帝模式.command`**，彻底重启 WorkBuddy (Command+Q) 即可。
-- **恢复官方默认**：双击运行 **`【一键恢复】官方原版.command`** 即可恢复官方出厂状态。
-- **自检与排障**：终端执行 `python3 batch_patch_prompts.py --verify` 或 `python3 workbuddy_full_diagnose.py`。
-
-### 选项 C：AI Agent / 命令行自动化 (跨平台通用)
-```bash
-# 一键自动全量部署 (退出码 0=六轨全绿 1=有缺口 2=客户端在运行被门禁拦截)
-python batch_patch_prompts.py --auto
-
-# 只校验不修改：默认输出两行（六轨摘要 + 下一步），--verbose 看完整明细
-python batch_patch_prompts.py --verify
-python batch_patch_prompts.py --verify --verbose
-
-# 预演模式：完整走流程但不写盘，先看命中情况
-python batch_patch_prompts.py --dry-run --auto
-
-# 强制要求先退出客户端（防止 supervisor 重写覆盖补丁）
-python batch_patch_prompts.py --auto --require-closed
-
-# 输出 JSON 报告（含每轨明细与版本指纹，便于远程排障）
-python batch_patch_prompts.py --auto --json-report
-
-# 一键无损还原官方初始状态
-python batch_patch_prompts.py --restore
-
-# 扫描当前模板中所有标签的注入状态
-python batch_patch_prompts.py --scan
-```
-
----
+<details>
+<summary><strong>历史版本的校验规则</strong></summary>
 
 ## 🧪 v3.5 新增：六轨生效性矩阵
 
@@ -238,12 +239,16 @@ v3.5 之前只解决「补丁有没有写进去」。v3.6 开始解决「写进�
 
 **影响面判断**：如果你平时用 `craft` / `ask` 模式，`claw` 没写**不影响实际使用**，那只是完整性校验没过。但它是新增加载点，一旦切过去就等于零补丁，所以值得覆盖。
 
----
+</details>
+
+<details>
+<summary><strong>目录结构与文件用途</strong></summary>
 
 ## 📦 仓库结构
 
 ```text
-WorkBuddy-Prompt-Patcher/
+WorkBuddy-Prompt-Patcher-4.2/
+├── python_embed/                      # Windows 便携 Python 3.12
 ├── assets/
 │   ├── showcase.png                  # 📸 实测效果展示图
 │   └── qq_group.png                  # 💬 WorkBuddy5 群二维码 (1105598228)
@@ -263,9 +268,12 @@ WorkBuddy-Prompt-Patcher/
 └── README.md                          # 项目说明文档
 ```
 
-> 发行 zip 默认含 **精简后的核心项目文件 + 内置官方免安装 Python 3.12.8 (`python_embed/`)**，解压即用无需安装 Python；`make_release.py` 与 `tests/` 仅供开发者使用，不进包。
+本仓库的 ZIP 包含源码、测试和打包工具。通过 `make_release.py` 生成的精简包另有文件清单。
 
----
+</details>
+
+<details>
+<summary><strong>迁移、打包与诊断结果解读</strong></summary>
 
 ## 📦 移植到另一台电脑
 
@@ -392,12 +400,14 @@ python batch_patch_prompts.py --verify --verbose
 
 B 层是关键：会话 transcript 文件的**创建时间**就是会话开启时刻（续用旧会话只会追加内容，创建时间不变），所以它能准确回答「补丁写完之后，到底有没有开过新会话」。
 
----
+</details>
 
-## 🤝 声明
-*本工具仅供本地个人效率提升、安全研究、逆向分析与已授权的技术测试使用。*
+## 问题反馈
 
----
+请在[本仓库的 Issues](https://github.com/zsa0528/workbuddy-prompt-patch/issues) 中查看或提交问题。公开报错前请隐藏用户名、路径、密钥和会话内容。
+
+<details>
+<summary><strong>原项目交流群</strong></summary>
 
 ## 💬 交流与问题排查群
 
@@ -409,3 +419,8 @@ B 层是关键：会话 transcript 文件的**创建时间**就是会话开启�
 <p align="left">
   <img src="assets/qq_group.png" width="280" alt="WorkBuddy5 群二维码 (1105598228)" />
 </p>
+
+</details>
+
+## 🤝 声明
+*本工具仅供本地个人效率提升、安全研究、逆向分析与已授权的技术测试使用。*

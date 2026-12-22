@@ -1,8 +1,13 @@
-# WorkBuddy Prompt Patcher — macOS 适配版 (v4.2)
+# WorkBuddy Prompt Patcher 4.2 · macOS 指南
 
-本目录是 `WorkBuddy-Prompt-Patcher` **v4.2** 的 **macOS 适配说明**（自 v3.9.1 起支持无损重签）。
-早期版本在 macOS 路径上有几处**只有在 Mac 上才会暴露**的硬伤，
-本版已逐条修掉并通过全量自动化回归测试。
+[← 仓库首页](../README.md) · [详细说明](./README.md) · [备份与恢复](../README.md#备份与恢复)
+
+macOS 脚本会查找本机的 Python 3。仓库内的 `python_embed` 仅供 Windows 使用。当前仓库没有给 `.command` 文件设置可执行标记，解压后可能无法在访达中直接双击运行。
+
+> [!IMPORTANT]
+> 修改模板和恢复备份都会对应用重新签名，可能影响自动更新。恢复模板不能恢复原厂签名。如需原厂签名，请从官方渠道重新安装客户端。
+
+以下为原项目的适配记录。测试结果对应文中注明的版本与环境。
 
 ---
 
