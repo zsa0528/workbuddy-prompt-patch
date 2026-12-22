@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="316" viewBox="0 0 1120 316" role="img" aria-labelledby="title desc">
+  <title id="title">WorkBuddy Prompt Patcher 4.2 的主程序与五个模块</title>
+  <desc id="desc">batch_patch_prompts.py 调度安装识别、备份、配置同步与校验报告。runtime.py 为各模块共享运行状态。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0.4">
+      <stop stop-color="#101c35"/>
+      <stop offset="1" stop-color="#172e54"/>
+    </linearGradient>
+    <pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1" fill="#7396c8" opacity=".22"/>
+    </pattern>
+    <g id="arrow" stroke="#99bde9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <path d="M0 0H24M17 -7L24 0L17 7"/>
+    </g>
+    <style>
+      .code {font-family:Consolas,'SFMono-Regular','Liberation Mono',monospace}
+      .body {font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif}
+      .file {font-size:20px;letter-spacing:-.4px}
+      .step {font-size:27px;font-weight:700;fill:#f4f8ff}
+      .stroke {fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect width="1120" height="316" rx="20" fill="url(#bg)"/>
+  <rect width="1120" height="316" rx="20" fill="url(#dots)"/>
+  <g class="stroke" stroke="#6aefd4">
+    <path d="M38 33l10 9-10 9m17 0h12"/>
+  </g>
+  <text x="85" y="51" class="code" fill="#f4f8ff" font-size="27" font-weight="bold">batch_patch_prompts.py</text>
+  <text x="1082" y="51" text-anchor="end" class="body" fill="#bbd1eb" font-size="22">批量处理流程</text>
+  <g fill="#1b3151" stroke-width="1.5">
+    <rect x="32" y="80" width="230" height="149" rx="14" stroke="#5edcc3" stroke-opacity=".75"/>
+    <rect x="307" y="80" width="230" height="149" rx="14" stroke="#7fb6fc" stroke-opacity=".8"/>
+    <rect x="582" y="80" width="230" height="149" rx="14" stroke="#b1a0fe" stroke-opacity=".8"/>
+    <rect x="857" y="80" width="230" height="149" rx="14" stroke="#ebbc70" stroke-opacity=".8"/>
+  </g>
+  <g class="stroke">
+    <g transform="translate(147 117)" stroke="#76f7dc">
+      <path d="M-3 14H-17Q-20 14-20 11V-12Q-20-15-17-15H-6L-1-9H13Q16-9 16-6V-3"/>
+      <circle cx="8" cy="7" r="8"/><path d="M14 13l7 7"/>
+    </g>
+    <g transform="translate(422 117)" stroke="#93c9ff">
+      <ellipse cx="0" cy="-11" rx="17" ry="6"/>
+      <path d="M-17-11V11A17 6 0 0 0 17 11V-11M-17 0A17 6 0 0 0 17 0"/>
+    </g>
+    <g transform="translate(697 117)" stroke="#bfaeff">
+      <path d="M-18-10H8M0-18L8-10L0-2M18 10H-8M0 2L-8 10L0 18"/>
+    </g>
+    <g transform="translate(972 117)" stroke="#ffcc81">
+      <path d="M5-18H-12Q-15-18-15-15V15Q-15 18-12 18H12Q15 18 15 15V-8Z"/>
+      <path d="M4-17V-7H14M-7 4L-2 9L7 0"/>
+    </g>
+  </g>
+  <g class="body step" text-anchor="middle">
+    <text x="147" y="172">识别安装</text>
+    <text x="422" y="172">备份原件</text>
+    <text x="697" y="172">同步配置</text>
+    <text x="972" y="172">校验结果</text>
+  </g>
+  <g class="code file" text-anchor="middle">
+    <text x="147" y="206" fill="#86f6e0">platform_probe.py</text>
+    <text x="422" y="206" fill="#a1d5ff">backup_restore.py</text>
+    <text x="697" y="206" fill="#cebcff">patch_engine.py</text>
+    <text x="972" y="206" fill="#ffd18f">verify_report.py</text>
+  </g>
+  <use href="#arrow" x="272" y="154"/>
+  <use href="#arrow" x="547" y="154"/>
+  <use href="#arrow" x="822" y="154"/>
+  <path d="M147 230V250M422 230V250M697 230V250M972 230V250M32 250H1087" fill="none" stroke="#6687b5" stroke-width="1.75"/>
+  <g fill="#88acca">
+    <circle cx="147" cy="250" r="3.5"/><circle cx="422" cy="250" r="3.5"/>
+    <circle cx="697" cy="250" r="3.5"/><circle cx="972" cy="250" r="3.5"/>
+  </g>
+  <text x="36" y="291" class="code" font-size="24" font-weight="bold" fill="#f5f8fe">runtime.py</text>
+  <text x="1082" y="291" text-anchor="end" class="body" font-size="21" fill="#bdd2eb">共享运行状态　·　预演选项　·　校验明细　·　写入错误</text>
+</svg>
