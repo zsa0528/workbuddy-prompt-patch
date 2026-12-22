@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="258" viewBox="0 0 1120 258" role="img" aria-labelledby="title desc">
-  <title id="title">WorkBuddy Prompt Patcher 4.2</title>
+  <title id="title">WorkBuddy Prompt Patcher 4.2 · zsa0528</title>
   <desc id="desc">三张叠放的提示词卡片，前方的窗口展示文件差异和闪电标记。</desc>
   <defs>
     <linearGradient id="canvas" x2="1" y2=".4">
@@ -60,6 +60,7 @@
         <circle cx="737" cy="88" r="5" fill="#ffbd86"/>
         <circle cx="755" cy="88" r="5" fill="#b2b6ff"/>
         <circle cx="773" cy="88" r="5" fill="#62ebce"/>
+        <text x="940" y="95" text-anchor="end" font-family="Consolas, monospace" font-size="21" font-weight="bold" letter-spacing="1" fill="#d8f3ff">@zsa0528</text>
         <g fill="none" stroke-linecap="round">
           <path d="M737 138h12" stroke="#c1b8ff" stroke-width="4"/>
           <path d="M737 168h12m-6-6v12" stroke="#68efcc" stroke-width="4"/>

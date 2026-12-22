@@ -1,36 +1,57 @@
 <p align="center">
-  <img src="./.github/assets/workbuddy.svg" alt="WorkBuddy Prompt Patcher v4.2" width="100%">
+  <img src="./.github/assets/workbuddy.svg" alt="WorkBuddy Prompt Patcher v4.2 · zsa0528" width="100%">
 </p>
 
 <p align="center">
-  <strong>WorkBuddy 桌面端提示词管理工具</strong> &nbsp;·&nbsp; Windows &amp; macOS
+  <strong>把「写完整代码、接着上次做、先说结论」设为 WorkBuddy 的默认回答偏好。</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/zsa0528/workbuddy-prompt-patch/archive/refs/heads/main.zip"><strong>下载 ZIP</strong></a>
+  <a href="./WorkBuddy-Prompt-Patcher-4.2/"><strong>查看源码</strong></a>
   &nbsp; · &nbsp;
-  <a href="./WorkBuddy-Prompt-Patcher-4.2/README.md">详细说明</a>
+  <a href="https://github.com/zsa0528/workbuddy-prompt-patch/archive/refs/heads/main.zip">下载 ZIP</a>
   &nbsp; · &nbsp;
-  <a href="./WorkBuddy-Prompt-Patcher-4.2/README-macOS.md">macOS 指南</a>
+  <a href="#使用说明">使用说明</a>
   &nbsp; · &nbsp;
   <a href="#备份与恢复">备份与恢复</a>
   &nbsp; · &nbsp;
   <a href="https://github.com/zsa0528/workbuddy-prompt-patch/issues/new?template=bug_report.md">反馈问题</a>
 </p>
 
-## 快速上手
+## 功能介绍
 
-WorkBuddy Prompt Patcher 可批量修改本地提示词、检查文件状态，也能从备份恢复。修改范围包括客户端模板和个人配置文件（`SOUL.md`、`IDENTITY.md`、`MEMORY.md`），不涉及账号订阅或使用额度。
+**WorkBuddy Prompt Patcher** 是一款适用于 Windows 和 macOS 的桌面端提示词补丁。它把常用要求写进 WorkBuddy 的本地模板和个人配置，省去每次新建对话时重复交代的麻烦。
+
+脚本里的「上帝模式」指一组预设的回答规则，旨在减少无关说教、任务中途拒答和代码省略。
+
+| 场景 | 需求示例 | 预期效果 |
+| --- | --- | --- |
+| **代码生成** | “合并多个 CSV，按订单号去重。” | 给出完整脚本、依赖和运行方法，写清去重逻辑，少用 `TODO` 占位。 |
+| **多轮修改** | “再按月份拆成工作表。” | 沿用前一轮的合并和去重要求，在同一份脚本上增加分表功能。 |
+| **长文续写** | “接着写下一节。” | 从上次停下的段落继续，沿用原有标题层级和编号，避免重写开头。 |
+| **技术选型** | “订单报表该用 CSV 还是 Excel？” | 先给建议，再用表格比较多工作表、格式保留和处理成本。 |
+| **资料检索** | “这个参数哪个版本开始支持？” | 有检索工具时先查资料，说明依据，并标出尚未核实的部分。 |
+
+实际回答取决于模型、会话上下文和可用工具。补丁不会增加模型的单次输出上限，也不会改变会员权限或使用额度。
+
+### 本地配置管理
+
+- **分别识别国内版和国际版**，查找 WorkBuddy 与 WorkBuddy AI 各自的安装目录和账号配置。
+- **批量同步提示词**，更新本地模板以及 `SOUL.md`、`IDENTITY.md` 和 `MEMORY.md` 中的预设部分，尽量保留已有笔记。
+- **预览修改范围、检查模板状态**，还可以在 Windows 诊断报告中核对安装路径、运行进程和最近会话。
+- **修改前备份模板**，需要时从本机备份恢复，并检查文件中是否仍有补丁标记。
+
+## 使用说明
 
 > [!IMPORTANT]
 > **先保存工作，另存一份个人配置。** 开启和恢复脚本都可能强制关闭 WorkBuddy。内置预设可能减少风险提醒和操作确认，请先阅读[预设内容](./WorkBuddy-Prompt-Patcher-4.2/custom_input.txt)。
 
-点击上方的 **下载 ZIP**，或选择 **Code → Download ZIP**。完整解压后，打开 [`WorkBuddy-Prompt-Patcher-4.2`](./WorkBuddy-Prompt-Patcher-4.2/)，保留里面的所有文件和子目录。
+点击 **下载 ZIP**，完整解压后打开 [`WorkBuddy-Prompt-Patcher-4.2`](./WorkBuddy-Prompt-Patcher-4.2/)。保留文件夹内的脚本、配置和运行环境。
 
 | 平台 | 运行环境与说明 |
 | --- | --- |
-| **Windows** | 使用 `.bat` 脚本。`python_embed` 已附带 Python 3.12，通常无需另装。[查看说明](./WorkBuddy-Prompt-Patcher-4.2/README.md) |
-| **macOS** | `.command` 脚本需要本机 Python 3。脚本会重新签名应用，可能影响自动更新。[查看 macOS 指南](./WorkBuddy-Prompt-Patcher-4.2/README-macOS.md) |
+| **Windows** | 使用 `.bat` 脚本。`python_embed` 已附带 Python 3.12，通常无需另装。 |
+| **macOS** | `.command` 脚本需要本机 Python 3。当前仓库没有为脚本设置可执行标记，在访达中可能无法直接双击。修改和恢复都会重新签名应用，可能影响自动更新。 |
 
 ## 备份与恢复
 
@@ -39,7 +60,7 @@ WorkBuddy Prompt Patcher 可批量修改本地提示词、检查文件状态，�
 - **Windows** 使用 `【一键恢复】官方原版.bat`。模板备份在与 `templates` 同级的 `templates_backup` 文件夹中。
 - **macOS** 使用 `【一键恢复】官方原版.command`。模板备份按客户端版本保存在 `~/Library/Application Support/WorkBuddyPatcher/backups/` 下。
 
-恢复后，检查窗口里是否有“未找到备份目录”或“残留告警”。macOS 恢复脚本也会重新签名。如果需要原厂签名，请使用官方安装包重新安装客户端。
+恢复后，检查窗口里是否有“未找到备份目录”或“残留告警”。在 macOS 上，**恢复模板不会恢复原厂签名**。如需原厂签名，请使用官方安装包重新安装客户端。
 
 ## 常见问题
 
@@ -68,4 +89,9 @@ WorkBuddy Prompt Patcher 可批量修改本地提示词、检查文件状态，�
 
 ---
 
-本仓库整理自 [uernamezzj/WorkBuddy-Prompt-Patcher](https://github.com/uernamezzj/WorkBuddy-Prompt-Patcher)。上方 ZIP 对应本仓库的 `main` 分支。
+<p align="center">
+  <strong>zsa0528</strong> &nbsp; · &nbsp;
+  <a href="./WorkBuddy-Prompt-Patcher-4.2/wb_patcher/">核心代码</a> &nbsp; · &nbsp;
+  <a href="./WorkBuddy-Prompt-Patcher-4.2/tests/">测试</a> &nbsp; · &nbsp;
+  <a href="./.github/NOTICE.md">项目来源与第三方组件</a>
+</p>

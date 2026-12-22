@@ -425,9 +425,10 @@ def main():
         diag_mod._discover_all_user_wb_dirs = orig_disc
     shutil.rmtree(base_sess, ignore_errors=True)
 
-    mac_readme = (ROOT / "README-macOS.md").read_text(encoding="utf-8")
-    check("[Audit#9] README-macOS.md 不再误导宣称使用 --preserve-metadata=entitlements,flags",
-          "所以脚本用\n`--preserve-metadata=entitlements,flags`" not in mac_readme and "不要原样 `--preserve-metadata=entitlements,flags`" in mac_readme)
+    readme = (ROOT.parent / "README.md").read_text(encoding="utf-8")
+    check("[Audit#9] 首页说明 macOS 恢复后的签名状态，未引导沿用原签名参数",
+          "--preserve-metadata=entitlements,flags" not in readme
+          and "恢复模板不会恢复原厂签名" in readme)
 
     # 19) Audit#11 回归：旧版脏 SOUL.md.bak（含旧神格块）在 --restore 时必须彻底剥离，绝不回灌旧补丁
     base_sb = Path(tempfile.mkdtemp(prefix="wbpatch_sb_"))

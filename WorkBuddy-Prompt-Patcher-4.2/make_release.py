@@ -55,17 +55,15 @@ EMBED_PY_URLS = [
 INCLUDE_FILES = [
     "batch_patch_prompts.py",
     "custom_input.txt",
-    "README.md",
     "【一键开启】上帝模式.bat",
     "【一键恢复】官方原版.bat",
     "【全面诊断】一键排查.bat",
     "【一键开启】上帝模式.command",
     "【一键恢复】官方原版.command",
     "macos_resign.sh",
-    "README-macOS.md",
     "workbuddy_full_diagnose.py",
 ]
-INCLUDE_DIRS = ["assets", "wb_patcher"]
+INCLUDE_DIRS = ["wb_patcher"]
 
 # 显式排除（即使在上面的目录里也剔除）
 EXCLUDE_PATTERNS = [
@@ -76,7 +74,6 @@ EXCLUDE_PATTERNS = [
     r"(^|[\\/])dist([\\/]|$)",
     r"(^|[\\/])\.git([\\/]|$)",
     r"(^|[\\/])tests([\\/]|$)",
-    r"(^|[\\/])qq_group\.jpg$",
     r"~$",
 ]
 
